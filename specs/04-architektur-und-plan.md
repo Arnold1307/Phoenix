@@ -1,4 +1,4 @@
-# Einsatz 04: Architektur und Umsetzungsplan
+# Phoenix 04: Architektur und Umsetzungsplan
 
 Status: Entwurf · 12.12.2026
 
@@ -10,7 +10,7 @@ Status: Entwurf · 12.12.2026
 | Jira Service Management (inkl. ehem. Opsgenie) | kein Jira im Zielbild (ADR-002) | nein |
 | Netflix Dispatch | archiviert seit 03.09.2025 | nein |
 | Incident-Führung als Modul in company-mcp | widerspricht Zuschnitt „Ereignisse speichern, nicht auswerten“ (ADR-005); company-mcp hätte eine fünfte Oberfläche | nein |
-| **Eigene schlanke Anwendung als Quelle** für den vorhandenen company-mcp-Empfänger | Führung, Zeitleiste und Nachbetrachtung fehlen, der Rückkanal (Regelvorschlag, Weiterleitung, Spec-Kandidaten) ist in company-mcp gebaut und getestet | **ja**; Einsatz baut den Rückkanal nicht nach |
+| **Eigene schlanke Anwendung als Quelle** für den vorhandenen company-mcp-Empfänger | Führung, Zeitleiste und Nachbetrachtung fehlen, der Rückkanal (Regelvorschlag, Weiterleitung, Spec-Kandidaten) ist in company-mcp gebaut und getestet | **ja**; Phoenix baut den Rückkanal nicht nach |
 
 ## Module (Spring Modulith)
 
@@ -24,7 +24,7 @@ Status: Entwurf · 12.12.2026
 | `actions` | Übergabe an ACTOR, Statusabgleich |
 | `feedback` | Abschluss an company-mcp `POST /api/v1/incidents/closed` (Outbox, Receipt), `postmortem.published`, Spec-Kandidaten/Bestätigung über company-mcp-API |
 | `cra` | Fristen (A-11) |
-| `identity` | Pforte-Starter |
+| `identity` | Portcullis-Starter |
 
 ## Datenmodell (Kern)
 
@@ -35,7 +35,7 @@ incident_alert(incident_id, fingerprint, first_at, last_at)
 timeline_entry(id, incident_id, at, kind, source, actor, text, event_id NULL UNIQUE)
 postmortem(incident_id, status, summary, impact JSONB, factors JSONB, lessons JSONB, went_well, published_at)
 action_item(id, incident_id, title, owner, due, kind, task_ref NULL, status)
--- Spec-Zuordnung liegt in company-mcp (tpr_incident_record); Einsatz speichert nur die Antwort-Kennung
+-- Spec-Zuordnung liegt in company-mcp (tpr_incident_record); Phoenix speichert nur die Antwort-Kennung
 feedback_handoff(incident_id, company_mcp_record_id, receipt_status, sent_at)
 cra_clock(incident_id, early_due, notify_due, final_due, notified_at, notified_by)
 outbox(...), audit_entry(...)
@@ -46,14 +46,14 @@ outbox(...), audit_entry(...)
 | M | Inhalt | Fertig, wenn |
 |---|---|---|
 | M0 | Specs frei, Incident-Prozess (A-12) als Dokument, Repo, Pipeline | Prozess von Betrieb und Dienstbesitzern abgenommen |
-| M1 | Intake mit Receipt, Lebenszyklus, Rollen, Zeitleiste (manuell + Alarme), `incident.opened/resolved` | AK-1, AK-2 grün; Leitstand-Router übergibt an Einsatz |
+| M1 | Intake mit Receipt, Lebenszyklus, Rollen, Zeitleiste (manuell + Alarme), `incident.opened/resolved` | AK-1, AK-2 grün; Sentinel-Router übergibt an Phoenix |
 | M2 | Feed-Zeitleiste, Deploy-Bezug, Nachbetrachtung mit Fristen, Spec-Kandidaten, Schließen-Regel | AK-3, AK-4, AK-7 grün |
 | M3 | Maßnahmen an ACTOR, `incident.closed`/`postmortem.published`, Rückkanal-Empfänger, CRA-Fristen, company-mcp-Webhook abgeschaltet | AK-5, AK-6 grün; Golden Path mit simuliertem Incident bis Regelvorschlag |
 
 ## Abhängigkeiten
 
 - company-mcp: Ereignis-Feed WS-24 (M2); vorhandener Empfänger `POST /api/v1/incidents/closed` mit additiver Erweiterung (M3); Spec-Kandidaten und Bestätigung sind vorhanden (`SpecCandidateResolver`, `confirm-spec`).
-- Leitstand M2 (Router), Schild M3 (`vulnerability.detected`), ACTOR (Aufgabenimport mit Receipt), ai-learning/SpecLab/Radar/company-brain (Feed-Konsumenten).
+- Sentinel M2 (Router), Aegis M3 (`vulnerability.detected`), ACTOR (Aufgabenimport mit Receipt), ai-learning/SpecLab/Lodestar/company-brain (Feed-Konsumenten).
 - sdlc-contracts: Schemas der Incident-Ereignisse.
 
 ## Risiken
@@ -63,4 +63,4 @@ outbox(...), audit_entry(...)
 | Nachbetrachtungen werden Pflichtübung | kurze Vorlage, vorbefüllte Zeitleiste, KI-Entwurf, Fokus Lehren und Maßnahmen |
 | Schuldzuweisung | Vorlage ohne Personenfeld bei Ursachen; Moderationshinweis im Prozess |
 | Zu wenige Incidents für Lernkurve im Pilot | Game Days (geübte Störungen im Golden Path) zählen als S4-Übung mit Nachbetrachtung |
-| Doppelte Führung in Chat und Einsatz | Chat-Nachrichten enthalten Link; Entscheidungen werden in Einsatz notiert (Statusmeldungs-Pflicht) |
+| Doppelte Führung in Chat und Phoenix | Chat-Nachrichten enthalten Link; Entscheidungen werden in Phoenix notiert (Statusmeldungs-Pflicht) |

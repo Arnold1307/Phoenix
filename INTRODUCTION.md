@@ -11,3 +11,9 @@ Phoenix soll die Führung eines Incidents mit systematischem Lernen verbinden. D
 3. Der [Schnittstellenentwurf](specs/03-schnittstellen-und-ereignisse.md) trennt Übergaben und Ereignisse; der [Umsetzungsplan](specs/04-architektur-und-plan.md) beschreibt Module und Abhängigkeiten.
 
 Hier liegen derzeit nur Specs. Es gibt noch keine Anwendung, Installation oder ausführbaren Projektbefehle in diesem Repository.
+
+## Lokale Testdaten
+
+Es gibt keine ausführbare Anwendung, Testkonten oder erzeugte Incident-
+Testdaten. Geplante Beispiele sind in [docs/local-demo.md](docs/local-demo.md)
+von implementierten Tests abgegrenzt.

@@ -2,6 +2,10 @@
 
 > **Status: Entwurf.** Die Specs warten auf Freigabe; dieses Repository enthält noch keinen Code. Phoenix ist Phase 11 der SDLC-Kette.
 
+> **Lokale Testkonten:** Nicht anwendbar, da es noch keine ausfuehrbare Anwendung
+> gibt. Es gibt keine Login-Seite und daher keinen authentifizierten UI-Screenshot;
+> Incident-Beispiele entstehen erst mit der geplanten Implementierung.
+
 Phoenix soll Vorfälle mit Schweregrad, verantwortlicher Person, Zeitleiste und Deploy-Bezug führen. Schuldfreie Nachbetrachtungen und Maßnahmen speisen die Kette mit Lehren. Sentinel alarmiert; Slipway deployt und rollt zurück.
 
 ![Geplanter Phoenix-Ablauf](docs/overview.svg)

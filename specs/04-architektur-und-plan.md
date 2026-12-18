@@ -2,6 +2,8 @@
 
 Status: Entwurf · 12.12.2026
 
+[Übersicht des geplanten Incident-Flusses](../docs/overview.svg)
+
 ## Bauen oder einbinden
 
 | Option | Bewertung | Entscheidung |

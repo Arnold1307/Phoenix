@@ -17,3 +17,9 @@ Hier liegen derzeit nur Specs. Es gibt noch keine Anwendung, Installation oder a
 Es gibt keine ausführbare Anwendung, Testkonten oder erzeugte Incident-
 Testdaten. Geplante Beispiele sind in [docs/local-demo.md](docs/local-demo.md)
 von implementierten Tests abgegrenzt.
+
+## Engineering-Leitfaden und Agenten
+
+- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
+- [Agent-Anweisungen](AGENTS.md)
+- [Skills](.agents/skills/) und [Agents](.agents/agents/)

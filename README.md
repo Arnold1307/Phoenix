@@ -6,6 +6,12 @@ Nach dem Rollback ist die Eile vorbei, und das Lernen fällt aus. Phoenix führt
 
 Status: **erste Version (0.1.0)**, Kommandozeile und GitHub Action, noch ohne Einsatz in einem fremden Team · Phase 11 der SDLC-Kette · MIT
 
+## So sieht es aus
+
+![Phoenix-Demo: Schließen wird abgelehnt, bis die Nachbetrachtung vollständig ist](docs/screenshots/demo.png)
+
+**Was du siehst:** Ein Alarm eröffnet den Incident. Das Schließen lehnt Phoenix ab, bis Ursache, Lehre, Auswirkung und Maßnahme dastehen. Die Zeitleiste zeigt den Deploy, der dem Alarm vorausging. Alle Daten sind erfunden.
+
 ## In zwei Minuten ausprobieren
 
 Braucht Python 3.12 oder neuer. Kein Server, kein Konto.
@@ -54,6 +60,13 @@ steps:
 - Phoenix ruft niemanden an. Dafür braucht es Alertmanager oder einen Bereitschaftsdienst.
 - Die Zuordnung zum Deploy ist ein Verdacht. Ob er stimmt, trägt ein Mensch ein.
 - Meldefristen nach dem Cyber Resilience Act sind Erinnerungen, keine Rechtsberatung.
+
+## Mitwirken und Sicherheit
+
+- **`main` ist geschützt.** Nur der Inhaber `Arnold1307` kann dort pushen oder Pull Requests mergen. Force-Push und Löschen von `main` sind für alle gesperrt.
+- **Änderungen von anderen** laufen über einen eigenen Branch oder Fork und einen Pull Request. Zuständig für das Review ist laut [CODEOWNERS](.github/CODEOWNERS) der Inhaber.
+- **Keine Geheimnisse ins Repo.** `.env`-Dateien und private Schlüssel sind per `.gitignore` ausgeschlossen; Secret Scanning mit Push Protection ist eingeschaltet.
+- **Sicherheitslücken** bitte vertraulich melden: [SECURITY.md](SECURITY.md).
 
 ## Mehr
 

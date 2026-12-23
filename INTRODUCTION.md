@@ -1,25 +1,22 @@
-# Einführung in Phoenix
+# Einstieg in Phoenix
 
-Phoenix soll die Führung eines Incidents mit systematischem Lernen verbinden. Die Anwendung ist als Quelle für den bereits vorhandenen Abschluss-Empfänger in company-mcp geplant; sie baut dessen Rückkanal nicht nach.
+Ein Incident lässt sich erst schließen, wenn Ursache, Lehre und Maßnahme mit Frist dastehen.
 
-![Geplanter Phoenix-Ablauf](docs/overview.svg)
+1. Die Demo starten: `python demo/run_demo.py`. Sie zeigt den guten und den schlechten Fall.
+2. Das Werkzeug auf ein eigenes Repo loslassen: `phoenix open "Zahlung antwortet nicht" --service shop --severity S2 --ic anna`.
+3. Bei Interesse in die CI nehmen, siehe [README](README.md#in-github-actions).
 
-## Erste Schritte
+Was Phoenix nicht kann, steht im [README unter Grenzen](README.md#grenzen).
 
-1. Lies die [Vision](specs/01-vision-und-abgrenzung.md) zu Rollen, Schweregraden und Grenzen zu Sentinel und Slipway.
-2. Die [Anforderungen](specs/02-anforderungen.md) erklären Lebenszyklus, Deploy-Bezug, Nachbetrachtung und Maßnahmen.
-3. Der [Schnittstellenentwurf](specs/03-schnittstellen-und-ereignisse.md) trennt Übergaben und Ereignisse; der [Umsetzungsplan](specs/04-architektur-und-plan.md) beschreibt Module und Abhängigkeiten.
+## Aufbau
 
-Hier liegen derzeit nur Specs. Es gibt noch keine Anwendung, Installation oder ausführbaren Projektbefehle in diesem Repository.
+Code in `src/phoenix/`, Tests in `tests/`:
 
-## Lokale Testdaten
+- `cli.py`: Incidents als Dateien. Exit-Codes: 0 in Ordnung, 1 Befund oder abgelehnt, 2 Fehler.
+- `events.py`: Ereignisse im Umschlag sdlc-event/v1. Werkzeuge schreiben JSON-Zeilen; gesendet wird getrennt.
+- `incident.py`: Ein Incident ist eine YAML-Datei im Repo. Hier stehen die fachlichen Regeln.
+- `intake.py`: Alarme und Ereignisse einlesen: Incidents eröffnen, Zeitleiste füllen, Deploy zuordnen.
+- `output.py`: Nachbetrachtung als Markdown und Ereignisse für den Rest der Kette.
 
-Es gibt keine ausführbare Anwendung, Testkonten oder erzeugte Incident-
-Testdaten. Geplante Beispiele sind in [docs/local-demo.md](docs/local-demo.md)
-von implementierten Tests abgegrenzt.
-
-## Engineering-Leitfaden und Agenten
-
-- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
-- [Agent-Anweisungen](AGENTS.md)
-- [Skills](.agents/skills/) und [Agents](.agents/agents/)
+Die [Specs](specs/) beschreiben das Zielbild und sind weiter gefasst als der Code. Regeln für Änderungen stehen im
+[Engineering-Leitfaden](docs/engineering-guide.md).

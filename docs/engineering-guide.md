@@ -2,7 +2,15 @@
 
 ## Zweck und aktueller Stand
 
-Phoenix beschreibt Incidents, Nachbetrachtung und organisationales Lernen in der SDLC-Plattform. Das Repository enthält aktuell einen Entwurf, keine Incident-Management-Anwendung. Workflows in den Spezifikationen sind Zielverhalten und keine bereits nutzbaren Bereitschafts- oder Eskalationsprozesse.
+Phoenix ist ein Kommandozeilen-Werkzeug in Python (`src/phoenix/`) mit Tests und Demo. Die Specs beschreiben ein weiter gefasstes Zielbild. Was davon fehlt oder bewusst anders gelöst ist, steht im [README unter Grenzen](../README.md#grenzen).
+
+## Regeln für den Code
+
+- Python 3.12, so wenig Abhängigkeiten wie möglich. Fertige Werkzeuge aufrufen, nicht nachbauen.
+- Neues Verhalten zuerst als Test. `pytest` und `python demo/run_demo.py` müssen grün sein.
+- Fehlt ein Beleg, ist das Ergebnis „nicht belegt“, nie „in Ordnung“.
+- Fremde Eingaben nie durch eine Shell geben, Geheimnisse und Personendaten nie ausgeben.
+- Neue oder geänderte Ereignisse brauchen Schema und Fixture in `sdlc-contracts`.
 
 ## Verbindliche Dokumente
 
@@ -21,9 +29,9 @@ Die [Übersichtsgrafik](overview.svg) hilft bei der Orientierung, ist aber kein 
 2. Den Ablauf von Erkennung/Erfassung über Zuständigkeit und Nachbetrachtung bis zur nachvollziehbaren Maßnahme konsistent beschreiben, soweit es die bestehenden Anforderungen verlangen.
 3. Ereignisse, Zuständigkeiten und Datengrenzen an Schnittstellen ebenfalls aktualisieren.
 4. Keine realen Incidents, Personen, Bereitschaftszeiten oder ausgeführte Maßnahmen erfinden. Datenschutz- und Sensibilitätsfragen ausdrücklich offenhalten, wenn sie nicht entschieden sind.
-5. Links prüfen und `git diff --check` ausführen. Für dieses Dokumenten-Repository keine Laufzeittests behaupten.
+5. Links prüfen, `pytest`, `python demo/run_demo.py` und `git diff --check` ausführen.
 
 ## Abgrenzung
 
-Der [lokale Testumfang](local-demo.md) beschreibt den gegenwärtigen Repo-Inhalt. Phoenix dokumentiert Incident-Lernen; Monitoring, Alarmierung und Auslieferung bleiben den jeweils zuständigen Projekten zugeordnet.
+Die [Demo](local-demo.md) zeigt, was lokal läuft. Phoenix dokumentiert Incident-Lernen; Monitoring, Alarmierung und Auslieferung bleiben den jeweils zuständigen Projekten zugeordnet.
 

@@ -1,5 +1,7 @@
 # Phoenix 03: Schnittstellen und Ereignisse
 
+> Umsetzungsstand 22.12.2026: Diese Spec beschreibt das Zielbild. Version 0.1.0 setzt einen Teil davon als Kommandozeile um, siehe [README](../README.md#grenzen).
+
 Status: Entwurf · 12.12.2026
 
 ## REST-API (Auszug)

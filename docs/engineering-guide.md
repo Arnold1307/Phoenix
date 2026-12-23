@@ -35,3 +35,8 @@ Die [Übersichtsgrafik](overview.svg) hilft bei der Orientierung, ist aber kein 
 
 Die [Demo](local-demo.md) zeigt, was lokal läuft. Phoenix dokumentiert Incident-Lernen; Monitoring, Alarmierung und Auslieferung bleiben den jeweils zuständigen Projekten zugeordnet.
 
+## Git-Historie und Pull Requests
+
+Für freigegebene Historienbereinigungen gilt die lokale
+[Checkliste](../.agents/skills/git-historienbereinigung/SKILL.md): Zugangsdaten zuerst
+sperren oder rotieren, Referenzen und Sicherungen prüfen und GitHub-PR-Refs gesondert behandeln.

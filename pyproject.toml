@@ -7,7 +7,7 @@ name = "sdlc-phoenix"
 version = "0.1.0"
 description = "Incidents und Nachbetrachtungen als Dateien im Repo"
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-Proprietary"
 requires-python = ">=3.12"
 dependencies = ["PyYAML>=6"]
 
